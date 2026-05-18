@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GNOSE - Fase 6</title>
+    <style>
+        /* Estética NEMESIS: P&B Absoluto e Seco */
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            border: 2px solid #ffffff;
+            padding: 40px;
+            background-color: #000000;
+        }
+
+        h2 {
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        /* Área para a imagem única com a sequência de braços */
+        .imagem-unica {
+            margin: 40px auto;
+            border: 1px solid #ffffff;
+            padding: 10px;
+            background-color: #000000;
+            line-height: 0;
+        }
+
+        .imagem-unica img {
+            max-width: 100%; /* Ajusta ao tamanho da caixa */
+            height: auto;
+            filter: grayscale(100%) contrast(150%); /* Força o visual P&B rígido */
+        }
+
+        input[type="text"] {
+            background-color: #000000;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 12px;
+            width: 70%;
+            text-align: center;
+            font-family: inherit;
+            font-size: 1.1em;
+            margin-top: 30px;
+        }
+
+        input[type="button"] {
+            background-color: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 12px 25px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-top: 20px;
+        }
+
+        input[type="button"]:hover {
+            background-color: #cccccc;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #333333;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>FASE 6</h2>
+        <hr>
+
+        <div class="imagem-unica">
+            <img src="sequencia_semaforo.jpg" alt="Sinal de Transmissão">
+        </div>
+
+        <hr>
+        
+        <input type="text" id="resposta" placeholder="...">
+        <br>
+        <input type="button" value="DECIFRAR" onclick="verificarResposta()">
+    </div>
+
+    <script>
+        function verificarResposta() {
+            let palpites = document.getElementById("resposta").value;
+            palpites = palpites.trim().toLowerCase();
+
+            // A resposta final para o link da Fase 7 é "esposa.html"
+            if (palpites === "esposa") {
+                alert("O CONHECIMENTO SE REVELA.");
+                window.location.href = "esposa.html";
+            } else {
+                alert("ERRADO. A IGNORÂNCIA PERMANECE.");
+            }
+        }
+    </script>
+
+</body>
+</html>

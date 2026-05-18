@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GNOSE - Fase 4</title>
+    <style>
+        /* Estética NEMESIS: P&B de alto contraste */
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            border: 2px solid #ffffff;
+            padding: 40px;
+            background-color: #000000;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+        }
+
+        h2 {
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        /* Container para o GIF ruidoso */
+        .gif-area {
+            width: 100%;
+            max-width: 400px;
+            margin: 20px auto;
+            border: 1px solid #ffffff;
+            background-color: #000;
+            line-height: 0;
+        }
+
+        .gif-area img {
+            width: 100%;
+            height: auto;
+            filter: grayscale(100%) contrast(150%);
+        }
+
+        /* Container para a imagem da bandeira (separada) */
+        .pista-imagem {
+            max-width: 200px;
+            margin: 30px auto;
+            border: 2px solid #ffffff;
+            padding: 5px;
+        }
+
+        .pista-imagem img {
+            width: 100%;
+            height: auto;
+            filter: grayscale(100%) contrast(150%);
+        }
+
+        input[type="text"] {
+            background-color: #000000;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 12px;
+            width: 70%;
+            text-align: center;
+            font-family: inherit;
+            font-size: 1.1em;
+            margin-top: 30px;
+        }
+
+        input[type="button"] {
+            background-color: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 12px 25px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-top: 20px;
+        }
+
+        input[type="button"]:hover {
+            background-color: #cccccc;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #333333;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>FASE 4</h2>
+        <hr>
+
+        <div class="gif-area">
+            <img src="fase4.gif" alt="Sinal corrompido">
+        </div>
+
+        <hr>
+
+        <div class="pista-imagem">
+            <img src="bandeira_rj.png" alt="Pista Oculta">
+        </div>
+
+        <hr>
+        
+        <input type="text" id="resposta" placeholder="Digite sua resposta...">
+        <br>
+        <input type="button" value="DECIFRAR" onclick="verificarResposta()">
+    </div>
+
+    <script>
+        function verificarResposta() {
+            let palpites = document.getElementById("resposta").value;
+            
+            // Tratamento padrão: minúsculo e sem espaços nas pontas
+            palpites = palpites.trim().toLowerCase();
+
+            // A resposta correta para o link da Fase 5 é "carioca.html"
+            if (palpites === "carioca") {
+                alert("O CONHECIMENTO SE REVELA.");
+                window.location.href = "carioca.html";
+            } else {
+                alert("ERRADO. A IGNORÂNCIA PERMANECE.");
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GNOSE - Fase 1</title>
+    <style>
+        body {
+            background-color: #000000; /* Preto Puro */
+            color: #ffffff; /* Branco Puro */
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            max-width: 650px;
+            margin: auto;
+            border: 2px solid #ffffff; /* Borda Branca */
+            padding: 30px;
+            background-color: #000000;
+        }
+        h2 { 
+            color: #ffffff; 
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        .pista-texto {
+            font-size: 1.1em;
+            margin: 20px 0;
+            color: #cccccc; /* Cinza para o texto de pista */
+        }
+        /* Visual Monocromático do Elemento Químico */
+        .elemento-quimico {
+            border: 3px solid #ffffff; 
+            width: 90px; 
+            height: 90px; 
+            margin: 20px auto; 
+            padding-top: 10px;
+            background-color: #ffffff; /* Fundo Branco */
+            color: #000000; /* Texto Preto */
+        }
+        input[type="text"] {
+            background-color: #000000;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 12px;
+            width: 70%;
+            text-align: center;
+            font-family: inherit;
+            font-size: 1.1em;
+        }
+        input[type="button"] {
+            background-color: #ffffff; /* Botão Invertido */
+            color: #000000;
+            border: none;
+            padding: 12px 25px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        input[type="button"]:hover { background-color: #cccccc; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>FASE 1</h2>
+        <hr style="border-color: #333333;">
+
+        <p class="pista-texto">O filho de Aurélia Cota diz: <br><strong>pbbxa://quocz.kwu/oittmzg/qxpKzag</strong></p>
+        
+        <div class="elemento-quimico">
+            <span style="font-size: 2.5em; font-weight: bold; display:block;">O</span>
+            <span style="font-size: 0.9em; text-transform: uppercase;">Oxigênio</span>
+        </div>
+
+        <p class="pista-texto">O Número Atômico</p>
+        <p class="pista-texto"><em>A Quinta Música</em></p>
+
+        <hr style="border-color: #333333;">
+        
+        <input type="text" id="resposta" placeholder="Digite sua resposta...">
+        <br><br>
+        <input type="button" value="SENHA" onclick="verificarResposta()">
+    </div>
+
+    <script>
+        function verificarResposta() {
+            let palpites = document.getElementById("resposta").value;
+            palpites = palpites.trim().toLowerCase();
+            let linkProximaFase = palpites.replace(/\s+/g, '');
+
+            if (linkProximaFase === "vidaeterna") {
+                // Mensagem de sucesso simples e fria
+                alert("O CONHECIMENTO SE REVELA.");
+                window.location.href = linkProximaFase + ".html";
+            } else {
+                // Mensagem de erro direta
+                alert("ERRADO.");
+            }
+        }
+    </script>
+
+</body>
+</html>

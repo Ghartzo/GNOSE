@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GNOSE - Fase 2</title>
+    <style>
+        body {
+            background-color: #000000; /* Preto Puro */
+            color: #ffffff; /* Branco Puro */
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            max-width: 750px; /* Um pouco mais largo para acomodar bem o texto */
+            margin: auto;
+            border: 2px solid #ffffff;
+            padding: 30px;
+            background-color: #000000;
+        }
+        h2 { 
+            color: #ffffff; 
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        /* Caixa do texto literário para parecer um livro antigo/documento */
+        .texto-literario {
+            font-size: 0.95em;
+            line-height: 1.6;
+            text-align: justify;
+            color: #cccccc; /* Cinza claro para leitura */
+            border: 1px solid #333333;
+            padding: 20px;
+            margin: 25px 0;
+            max-height: 400px;
+            overflow-y: auto; /* Adiciona barra de rolagem se o texto for muito grande no mobile */
+        }
+        .enunciado {
+            font-size: 1.3em;
+            font-weight: bold;
+            letter-spacing: 5px;
+            margin: 25px 0;
+            text-transform: uppercase;
+        }
+        input[type="text"] {
+            background-color: #000000;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 12px;
+            width: 70%;
+            text-align: center;
+            font-family: inherit;
+            font-size: 1.1em;
+        }
+        input[type="button"] {
+            background-color: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 12px 25px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        input[type="button"]:hover { background-color: #cccccc; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>FASE 2</h2>
+        <hr style="border-color: #333333;">
+
+        <div class="texto-literario">
+            — Quando a sabiá canta é o tempo do amor; quando emudece, fabrica o ninho para sua prole; é o tempo do trabalho. — Meu irmão fala como a rã quando anuncia a chuva; mas a sabiá que faz seu ninho, não sabe se dormirá nele. A voz de Iracema gemia. Seu olhar buscou o esposo. Martim pensava: as palavras de Iracema passaram por ele, como a brisa pela face lisa da rocha, sem eco nem rumores. O Sol brilhava sempre sobre as praias do mar, e as areias refletiam os raios ardentes; mas nem a luz que vinha do céu, nem a luz que ia da terra espancaram a sombra n’alma do cristão. Cada vez o crepúsculo era maior em sua fronte. Chegou das margens do Acarú um guerreiro pitiguara, mandado por Jacaúna a seu irmão Poti. Ele veio seguindo o rastro dos viajantes até o Trairi, onde os pescadores o guiaram à cabana. Poti estava só no copiar; ergueu-se e abaixou a fronte para escutar com respeito e gravidade as palavras que lhe mandava seu irmão pela boca do mensageiro: — O tapuitinga, que estava no Mearim, veio pelas matas até o princípio da Ibiapaba, onde fez aliança com Irapuã, para combatem a nação pitiguara. Eles vão descer da serra às margens do rio em que bebem as garças, e onde tu levantaste a taba de teus guerreiros. Jacaúna te chama para defender os campos de nossos pais: teu povo carece de seu maior guerreiro. — Volta às margens do Acaraú, e teu pé não descanse enquanto não pisar o chão da cabana de Jacaúna. Quando aí estiveres, dize ao grande chefe: — “Teu irmão é chegado à taba de seus guerreiros.” — E tu não mentirás. O mensageiro partiu. Poti vestiu suas armas e caminhou para a várzea, guiado pelo passo de Coatiabo. Ele o encontrou muito além, vagando entre os canaviais que bordam as margens de Jacareí. — O branco tapuia está na Ibiapaba para ajudar os tabajaras a combater contra Jacaúna. Teu irmão corre a defender a terra de seus filhos, e a taba onde dorme os camucins de seus pais. Ele saberá vencer depressa para voltar à tua presença. — Teu irmão parte contigo. Nada separa dois guerreiros amigos quando troa a inúbia da guerra. — Tu és grande, como o mar, e bom como o céu. Os dois amigos abraçaram-se; e seguiram com o rosto para as bandas do nascente.
+        </div>
+
+        <p class="enunciado">O AUTOR</p>
+
+        <hr style="border-color: #333333;">
+        
+        <input type="text" id="resposta" placeholder="Digite sua resposta...">
+        <br><br>
+        <input type="button" value="DECIFRAR" onclick="verificarResposta()">
+    </div>
+
+    <script>
+        function verificarResposta() {
+            let palpites = document.getElementById("resposta").value;
+            
+            // Remove espaços extras e passa para minúsculo
+            palpites = palpites.trim().toLowerCase();
+
+            // Remove todos os acentos e caracteres especiais para blindar a resposta
+            // Ex: "josé de alencar" vira "jose de alencar"
+            let respostaLimpa = palpites.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+            // Junta tudo para virar o nome do link da Fase 3 (josedealencar)
+            let linkProximaFase = respostaLimpa.replace(/\s+/g, '');
+
+            if (linkProximaFase === "josedealencar") {
+                alert("O CONHECIMENTO SE REVELA.");
+                window.location.href = linkProximaFase + ".html";
+            } else {
+                alert("ERRADO. A IGNORÂNCIA PERMANECE.");
+            }
+        }
+    </script>
+
+</body>
+</html>

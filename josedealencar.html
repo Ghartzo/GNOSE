@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GNOSE - Fase 3</title>
+    <style>
+        body {
+            background-color: #000000; /* Preto Puro */
+            color: #ffffff; /* Branco Puro */
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            max-width: 750px; /* Um pouco mais largo para o código não quebrar muito */
+            margin: auto;
+            border: 2px solid #ffffff;
+            padding: 30px;
+            background-color: #000000;
+        }
+        h2 { 
+            color: #ffffff; 
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        /* Estilo para o código gigante em Base64 ficar com cara de criptografia pesada */
+        .codigo-criptografado {
+            font-size: 0.9em;
+            color: #cccccc;
+            background-color: #111111;
+            border: 1px dashed #ffffff;
+            padding: 20px;
+            margin: 30px 0;
+            word-wrap: break-word; /* Força o texto a quebrar linha e não passar da borda */
+            letter-spacing: 1px;
+        }
+        /* Container para o QR Code */
+        .qr-container {
+            margin: 30px auto;
+            width: 180px;
+            height: 180px;
+            border: 4px solid #ffffff;
+            background-color: #ffffff; 
+            padding: 10px;
+        }
+        .qr-container img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        input[type="text"] {
+            background-color: #000000;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 12px;
+            width: 70%;
+            text-align: center;
+            font-family: inherit;
+            font-size: 1.1em;
+        }
+        input[type="button"] {
+            background-color: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 12px 25px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        input[type="button"]:hover { background-color: #cccccc; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>FASE 3</h2>
+        <hr style="border-color: #333333;">
+
+        <div class="qr-container">
+            <img src="qrcode.png" alt="Dica Oculta">
+        </div>
+
+        <div class="codigo-criptografado">
+            aHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1DYlRSdzkwc3BSVSZsaXN0PVBMMjc1Mjg3MDVDRUFENkFGMCZpbmRleD02
+        </div>
+
+        <hr style="border-color: #333333;">
+        
+        <input type="text" id="resposta" placeholder="Digite sua resposta...">
+        <br><br>
+        <input type="button" value="DECIFRAR" onclick="verificarResposta()">
+    </div>
+
+    <script>
+        function verificarResposta() {
+            let palpites = document.getElementById("resposta").value;
+            palpites = palpites.trim().toLowerCase();
+
+            // Limpa acentos automaticamente
+            let respostaLimpa = palpites.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            let linkProximaFase = respostaLimpa.replace(/\s+/g, '');
+
+            if (linkProximaFase === "confissoes") {
+                alert("O CONHECIMENTO SE REVELA.");
+                window.location.href = linkProximaFase + ".html";
+            } else {
+                alert("ERRADO. A IGNORÂNCIA PERMANECE.");
+            }
+        }
+    </script>
+
+</body>
+</html>
